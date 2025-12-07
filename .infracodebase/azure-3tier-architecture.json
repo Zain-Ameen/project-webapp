@@ -1,0 +1,144 @@
+{
+  "nodes": [
+    {
+      "id": "rg",
+      "label": "Resource Group",
+      "subtitle": "rg-webapp-3tier",
+      "icon": "/icons/azure/management/resource-groups.png"
+    },
+    {
+      "id": "vnet",
+      "label": "Virtual Network",
+      "subtitle": "webapp3tier-vnet",
+      "icon": "/icons/azure/networking/virtual-network.png"
+    },
+    {
+      "id": "subnet-appgw",
+      "label": "Subnet",
+      "subtitle": "app-gateway-subnet",
+      "icon": "/icons/azure/networking/subnet.png"
+    },
+    {
+      "id": "subnet-app",
+      "label": "Subnet",
+      "subtitle": "app-service-subnet",
+      "icon": "/icons/azure/networking/subnet.png"
+    },
+    {
+      "id": "subnet-db",
+      "label": "Subnet",
+      "subtitle": "database-subnet",
+      "icon": "/icons/azure/networking/subnet.png"
+    },
+    {
+      "id": "pip",
+      "label": "Public IP",
+      "subtitle": "webapp3tier-appgw-pip",
+      "icon": "/icons/azure/networking/public-ip-prefix.png"
+    },
+    {
+      "id": "appgw",
+      "label": "Application Gateway",
+      "subtitle": "webapp3tier-appgw",
+      "icon": "/icons/azure/networking/application-gateway.png"
+    },
+    {
+      "id": "asp",
+      "label": "App Service Plan",
+      "subtitle": "webapp3tier-asp",
+      "icon": "/icons/azure/compute/app-service-plan.png"
+    },
+    {
+      "id": "webapp",
+      "label": "App Service",
+      "subtitle": "webapp3tier-webapp",
+      "icon": "/icons/azure/application/app-service.png"
+    },
+    {
+      "id": "sqlserver",
+      "label": "SQL Server",
+      "subtitle": "webapp3tier-sqlserver",
+      "icon": "/icons/azure/data/sql-server.png"
+    },
+    {
+      "id": "sqldb",
+      "label": "SQL Database",
+      "subtitle": "webapp3tier-sqldb",
+      "icon": "/icons/azure/data/sql-database.png"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "rg",
+      "target": "vnet",
+      "label": "contains"
+    },
+    {
+      "id": "e2",
+      "source": "vnet",
+      "target": "subnet-appgw",
+      "label": "contains"
+    },
+    {
+      "id": "e3",
+      "source": "vnet",
+      "target": "subnet-app",
+      "label": "contains"
+    },
+    {
+      "id": "e4",
+      "source": "vnet",
+      "target": "subnet-db",
+      "label": "contains"
+    },
+    {
+      "id": "e5",
+      "source": "subnet-appgw",
+      "target": "appgw",
+      "label": "hosts"
+    },
+    {
+      "id": "e6",
+      "source": "pip",
+      "target": "appgw",
+      "label": "assigned to"
+    },
+    {
+      "id": "e7",
+      "source": "appgw",
+      "target": "webapp",
+      "label": "routes traffic to"
+    },
+    {
+      "id": "e8",
+      "source": "asp",
+      "target": "webapp",
+      "label": "hosts"
+    },
+    {
+      "id": "e9",
+      "source": "subnet-app",
+      "target": "webapp",
+      "label": "integrated with"
+    },
+    {
+      "id": "e10",
+      "source": "webapp",
+      "target": "sqlserver",
+      "label": "connects to"
+    },
+    {
+      "id": "e11",
+      "source": "sqlserver",
+      "target": "sqldb",
+      "label": "hosts"
+    },
+    {
+      "id": "e12",
+      "source": "subnet-db",
+      "target": "sqlserver",
+      "label": "provides network access"
+    }
+  ]
+}
